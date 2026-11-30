@@ -69,14 +69,14 @@ spec:
       # define how the database is backed up
       # (adjust at least the schedule to prevent all backups from running at the same time)
       # (adjust db_backup_bucket for prod instance)
-      db_backup_bucket: UiT-NREC-webportal-backup-test-00
+      db_backup_bucket: s3_bucket_test
       db_backup_schedule: '0 0 20 * * *'
       db_suspend_backup: "false"
 
       # define how the database is initialized
       db_generation: 1                                      # increase whenever you want to re-initialize the database
-      db_source_bucket: UiT-NREC-webportal-backup-test-00   # define where to look for the source
-      db_source_instance: drupal-db                         # define the name of the instance to use as source
+      db_source_bucket: s3_bucket_prod                      # define where to look for the source
+      db_source_instance: uit-web-prod                      # define the name of the instance to use as source
       db_recovery_target: '{}'                              # define empty target for "latest" or timestamp for point-in-time
       # db_recovery_target: '{"targetTime": "2026-11-24 06:02:40.058972+00"  }'
 
@@ -84,7 +84,7 @@ spec:
 
       # define how files are backed up
       # (adjust at least the schedule to prevent all backups from running at the same time)
-      files_backup_bucket: UiT-NREC-webportal-backup-test-00
+      files_backup_bucket: s3_bucket_test
       files_backup_schedule: '7 * * * *'
       files_suspend_backup: "false"
 

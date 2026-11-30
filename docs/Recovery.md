@@ -1,5 +1,73 @@
 # Data Recovery
 
+In an emergency, follow these procedures to restore any lost data:
+
+## Database
+
+For the database first decide on the type of recovery:
+
+* for recovering from a physical issue (e.g. you deleted the database by mistake or there was an error on the file server) choose **Recovery to Latest**.
+* for recovering from a data-only problem (e.g. you dropped a table by mistake, ran a botched DELETE, etc.) choown **Point-in-Time Recovery**.
+
+### Recovery to Latest
+
+Recoverying to the latest state is similar to initializing from an existing database (see [Instance.md](Instance.md#initialize-an-instance-from-an-existing-database)).
+
+* In `{cluster_name}/RAIL/{instance}.yaml`:
+
+1. Increase the value of `db_generation`
+2. Make sure `db_source_bucket` points to the bucket the instance uses for backups (`s3_bucket_prod` for prod, `s3_bucket_test` for all others)
+3. Make sure `db_source_instance` points to the previous database generation of your instance (e.g. `uit-web-playground-db4` if restoring playground)
+4. Set `db_recovery_target` to an empty object (`'{}'`)
+
+Example:
+ 
+```yaml
+db_generation: 5
+db_source_bucket: s3_bucket_test
+db_source_instance: uit-web-playground-db4
+db_recovery_target: '{}'
+```
+
+* Commit and push the changes
+
+* Wait for the database to be re-created and restored up to the latest log entry
+
+### Point-in-Time Recovery
+
+First you need to determine the point in time you want to recover to. In theory you could look at the WAL, determine
+the entry with the erroenous statement (e.g. `DROP TABLE`) and restore to the point immediatly before that. How to do that
+is beyond the scope of this document, though.
+
+In practice you should be able to guess a good-enough timestamp. Just keep in mind that:
+
+* The further appart the timestamp is from when the issue occured, the more data will be lost
+* If you choose a timestamp AFTER the issue, you'll have to repeat the restore
+
+Then:
+
+* In `{cluster_name}/RAIL/{instance}.yaml`:
+
+1. Increase the value of `db_generation`
+2. Make sure `db_source_bucket` points to the bucket the instance uses for backups (`s3_bucket_prod` for prod, `s3_bucket_test` for all others)
+3. Make sure `db_source_instance` points to the previous database generation of your instance (e.g. `uit-web-playground-db4` if restoring playground)
+4. Set `db_recovery_target` to a JSON object defining the timestamp (e.g.  `'{"targetTime": "2026-11-30 16:20:00.000000+00"}'`)
+
+
+Example:
+ 
+```yaml
+db_generation: 5
+db_source_bucket: s3_bucket_test
+db_source_instance: uit-web-playground-db4
+db_recovery_target: '{"targetTime": "2026-11-30 16:20:00.000000+00"  }'
+```
+
+* Commit and push the changes
+
+* Wait for the database to be re-created and restored up to the latest log entry
+
+
 ## Background
 
 ### Database
