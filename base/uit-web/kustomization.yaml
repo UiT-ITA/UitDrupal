@@ -11,6 +11,7 @@ resources:
   - bucket-credentials-test.yaml
   - bucket-definition-prod.yaml
   - bucket-definition-test.yaml
+  - aws-cli-image-automation.yaml
   - database.yaml
   - db-drupal-user.yaml
   - drupal-deployment.yaml
