@@ -54,7 +54,7 @@ spec:
       # define how files are backed up
       files_backup_bucket: s3-bucket-test
       files_backup_schedule: '5-59/15 * * * *'
-      files_suspend_backup: "true"
+      files_suspend_backup: "false"
 
       # define access to the container registry
       image_pull_secret_name: uitcontainerregistry

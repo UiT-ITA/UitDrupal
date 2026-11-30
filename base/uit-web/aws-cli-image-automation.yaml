@@ -2,9 +2,9 @@
 apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImageRepository
 metadata:
-  name: aws-cli
+  name: www-uit-no-aws-cli
 spec:
-  image: uitcontainerregistry.azurecr.io/uit/aws-cli
+  image: uitcontainerregistry.azurecr.io/uit/www-uit-no-aws-cli
   interval: 1m3s
   provider: generic
   secretRef:
@@ -14,10 +14,10 @@ spec:
 apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImagePolicy
 metadata:
-  name: aws-cli
+  name: www-uit-no-aws-cli
 spec:
   imageRepositoryRef:
-    name: aws-cli
+    name: www-uit-no-aws-cli
   filterTags:
     pattern: '^\d*\.\d*-\d{4}$'
   digestReflectionPolicy: IfNotPresent

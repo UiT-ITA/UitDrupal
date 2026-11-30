@@ -25,7 +25,7 @@ spec:
             fsGroupChangePolicy: "OnRootMismatch"
           containers:
             - name: ${app_name}-sync-files
-              image: uitcontainerregistry.azurecr.io/uit/aws-cli # tag is set per instance (images in the instance kustomization)
+              image: uitcontainerregistry.azurecr.io/uit/www-uit-no-aws-cli # tag is set per instance (images in the instance kustomization)
               command:
                 - /bin/sh
                 - -c
