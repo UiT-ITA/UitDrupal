@@ -87,10 +87,10 @@ spec:
             - containerPort: 9000
           resources:
             requests:
-              memory: "128Mi"
-              cpu: "50m"
+              memory: "1024Mi"
+              cpu: "2"
             limits:
-              memory: "256Mi"
+              memory: "4096Mi"
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

@@ -27,10 +27,10 @@ spec:
 
   resources:
     requests:
-      memory: "384Mi"
-      cpu: "50m"
+      memory: "4096Mi"
+      cpu: "2"
     limits:
-      memory: "512Mi"
+      memory: "4096Mi"
 
   plugins:
     - name: barman-cloud.cloudnative-pg.io
