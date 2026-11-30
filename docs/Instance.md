@@ -71,6 +71,7 @@ spec:
       # (adjust db_backup_bucket for prod instance)
       db_backup_bucket: UiT-NREC-webportal-backup-test-00
       db_backup_schedule: '0 0 20 * * *'
+      db_suspend_backup: "false"
 
       # define how the database is initialized
       db_generation: 1                                      # increase whenever you want to re-initialize the database
@@ -116,6 +117,9 @@ to adjust the exact value, so that all backups do not start at the same time and
 
 > Note that the `db_backup_schedule` follows normal crontab syntax, but has an extra seconds field in the front!
 
+If you want to stop / pause database backups for an instance completely set `db_suspend_backup` to "true".
+You can always resume backups by setting it back to "false".
+
 See also the [RAIL documentation](https://docs.rail.uib.no/docs/database.html#schedule-base-backups) on
 database backups.
 
@@ -136,7 +140,7 @@ You can always resume backups by setting it back to "false".
 
 To initialize an instance with data from another follow these steps:
 
-* Increase `db_generation` (or set it to 1 for a new instance): this will destroy the all database and start the initialization process.
+* Increase `db_generation` (or set it to 1 for a new instance): this will destroy the existing database and start the initialization process.
 * Use `db_source_bucket` and `db_source_instance` to define which instance to use as the source
 * Set the `db_recovery_target` to `'{}'` (an empty json object in a string) to recover to the newest possible state. See [Recovery](Recovery.md) for more options.
 
