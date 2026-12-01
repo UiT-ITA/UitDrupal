@@ -76,17 +76,21 @@ spec:
       # define how the database is initialized
       db_generation: 1                                      # increase whenever you want to re-initialize the database
       db_source_bucket: s3_bucket_prod                      # define where to look for the source
-      db_source_instance: uit-web-prod                      # define the name of the instance to use as source
+      db_source_instance: uit-web-prod-db1                  # define the name of the instance to use as source
       db_recovery_target: '{}'                              # define empty target for "latest" or timestamp for point-in-time
       # db_recovery_target: '{"targetTime": "2026-11-24 06:02:40.058972+00"  }'
-
-
 
       # define how files are backed up
       # (adjust at least the schedule to prevent all backups from running at the same time)
       files_backup_bucket: s3_bucket_test
       files_backup_schedule: '7 * * * *'
       files_suspend_backup: "false"
+
+      # define how files are initialized
+      files_generation: "1"                                 # increase whenever you want to re-initialize/restore the filies
+      files_source_bucket: s3-bucket-test                   # define where to look for the source
+      files_source_instance: uit-web-prod-files1            # define the name of the instance to use as source
+      files_suspend_restore: "true"
 
       # define access to the container registry
       # (should not change normally)
@@ -143,6 +147,16 @@ To initialize an instance with data from another follow these steps:
 * Increase `db_generation` (or set it to 1 for a new instance): this will destroy the existing database and start the initialization process.
 * Use `db_source_bucket` and `db_source_instance` to define which instance to use as the source
 * Set the `db_recovery_target` to `'{}'` (an empty json object in a string) to recover to the newest possible state. See [Recovery](Recovery.md) for more options.
+
+### Initialize an instance with exisiting files
+
+To initialize an instance with files from another follow these steps:
+
+* Increase `files_generation` (or set it to 1 for a new instance)
+* Use `files_source_bucket` and `files_source_instance` to define which instance to use as the source
+* Set `files_suspend_restore` to `'true'` to actually run the restore job
+
+This will sync the files volume to the state in the specified bucket, downloading any files not in the destination and removing files not existing in the source.
 
 ## Further Kustomizing the instance
 

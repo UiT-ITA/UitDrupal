@@ -67,6 +67,38 @@ db_recovery_target: '{"targetTime": "2026-11-30 16:20:00.000000+00"  }'
 
 * Wait for the database to be re-created and restored up to the latest log entry
 
+## Files
+
+Files recovery is only easily possible to the state of the latest backup.
+
+To restore files or file states that were not in the latest backup you need to either
+
+* copy these files manually to the volume, using `kubectl` or
+* prepare a subfolder with the desired state in the bucket, optionally using bucket versioning to revert files to previous versions or restore accidentally deleted files
+
+### 
+
+Recoverying to the latest state is similar to initializing from an existing database (see [Instance.md](Instance.md#initialize-an-instance-from-an-existing-database)).
+
+* In `{cluster_name}/RAIL/{instance}.yaml`:
+
+1. Increase the value of `files_generation`
+2. Make sure `files_source_bucket` points to the bucket the instance uses for backups (`s3_bucket_prod` for prod, `s3_bucket_test` for all others)
+3. Make sure `files_source_instance` points to the previous files generation of your instance (e.g. `uit-web-playground-files4` if restoring playground) or to a folder where you prepared the desired state.
+4. Set `files_suspend_restore` to `'true'` to actually run the restore job
+
+Example:
+ 
+```yaml
+files_generation: 5
+files_source_bucket: s3_bucket_test
+files_source_instance: uit-web-playground-files4
+files_suspend_restore: "true"
+```
+
+* Commit and push the changes
+
+* Wait for the files to be synced from S3
 
 ## Background
 
@@ -125,4 +157,4 @@ PiT recovery is thus not possible for the filesystem and we must revert to
 periodic backups in case of files.
 
 Usually filesystem changes are much less frequent than database changes, though.
-So in practice restoring to the latest snapshot is sufficient.
+So in practice restoring to the latest snapshot is usually sufficient.
