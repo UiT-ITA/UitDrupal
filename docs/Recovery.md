@@ -2,6 +2,17 @@
 
 In an emergency, follow these procedures to restore any lost data:
 
+- [Database](#database)
+  - [Recovery to Latest](#recovery-to-latest)
+  - [Point-in-Time Recovery](#point-in-time-recovery)
+
+- [Files](#files)
+  - [Recovering to the state in S3](#recovering-to-the-state-in-s3)
+
+- [Background](#background)
+  - [Database](#database-1)
+  - [Filesystem](#filesystem)
+
 ## Database
 
 For the database first decide on the type of recovery:
