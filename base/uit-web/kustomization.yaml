@@ -39,6 +39,7 @@ resources:
   - uit-drupal-push-repo.yaml
   - uit-drupal-push-secret.yaml
   - uit-web-files-pvc.yaml
+  - uit-web-files-restore.yaml
   - uit-web-files-sync.yaml
   - ./cron-hourly
 configMapGenerator:

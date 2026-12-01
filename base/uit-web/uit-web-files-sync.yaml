@@ -29,7 +29,7 @@ spec:
               command:
                 - /bin/sh
                 - -c
-                - "/sync-s3-script/script.sh /files $S3_BUCKET"
+                - "/sync-s3-script/script.sh /files $S3_BUCKET/${app_name}-${app_env}-files${files_generation}"
               securityContext:
                 readOnlyRootFilesystem: true
                 allowPrivilegeEscalation: false

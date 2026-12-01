@@ -48,13 +48,19 @@ spec:
       db_generation: "3"                                    # increase whenever you want to re-initialize the database
       db_source_bucket: s3-bucket-test                      # define where to look for the source
       db_source_instance: uit-web-dev-db2                   # define the name of the instance to use as source
-      # db_recovery_target: '{}'                              # define empty target for "latest" or timestamp for point-in-time
+      # db_recovery_target: '{}'                            # define empty target for "latest" or timestamp for point-in-time
       db_recovery_target: '{"targetTime": "2026-11-30 16:20:00.000000+00"  }'
 
       # define how files are backed up
       files_backup_bucket: s3-bucket-test
       files_backup_schedule: '5-59/15 * * * *'
       files_suspend_backup: "false"
+
+      # define how files are initialized
+      files_generation: "1"                                 # increase whenever you want to re-initialize/restore the filies
+      files_source_bucket: s3-bucket-test                   # define where to look for the source
+      files_source_instance: uit-web-dev-files1             # define the name of the instance to use as source
+      files_suspend_restore: "true"
 
       # define access to the container registry
       image_pull_secret_name: uitcontainerregistry
