@@ -6,8 +6,8 @@ In an emergency, follow these procedures to restore any lost data:
 
 For the database first decide on the type of recovery:
 
-* for recovering from a physical issue (e.g. you deleted the database by mistake or there was an error on the file server) choose **Recovery to Latest**.
-* for recovering from a data-only problem (e.g. you dropped a table by mistake, ran a botched DELETE, etc.) choown **Point-in-Time Recovery**.
+* for recovering from a physical issue (e.g. you deleted the database by mistake or there was an error on the file server) choose [**Recovery to Latest**](#recovery-to-latest).
+* for recovering from a data-only problem (e.g. you dropped a table by mistake, ran a botched DELETE, etc.) choose [**Point-in-Time Recovery**](#point-in-time-recovery).
 
 ### Recovery to Latest
 
@@ -69,16 +69,14 @@ db_recovery_target: '{"targetTime": "2026-11-30 16:20:00.000000+00"  }'
 
 ## Files
 
-Files recovery is only easily possible to the state of the latest backup.
+Files recovery is easiest when restorint to the state of the latest backup.
 
 To restore files or file states that were not in the latest backup you need to either
 
 * copy these files manually to the volume, using `kubectl` or
 * prepare a subfolder with the desired state in the bucket, optionally using bucket versioning to revert files to previous versions or restore accidentally deleted files
 
-### 
-
-Recoverying to the latest state is similar to initializing from an existing database (see [Instance.md](Instance.md#initialize-an-instance-from-an-existing-database)).
+### Recovering to the state in S3
 
 * In `{cluster_name}/RAIL/{instance}.yaml`:
 
