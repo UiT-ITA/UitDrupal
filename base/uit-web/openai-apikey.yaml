@@ -1,36 +1,46 @@
----
 apiVersion: v1
 kind: Secret
 metadata:
     name: openai-apikey
 type: Opaque
 stringData:
-    password: ENC[AES256_GCM,data:GwhVQOAMX4i8gyVFG1zkFnZJJ59GOZ9I4WlhpvWqtjmYP1qqjyQEf2omlFKv8vlG8Ch6HG2d8oOWSLeLtQjXF9+gy3DybK7+oCGqco7o860OyaWZ,iv:Cu83MVyq0kiE3f/S45UKdkdv4NywsVivSN+DMQ6lrMk=,tag:R66Pc/AeUoCf/A0gLIMKzg==,type:str]
+    password: ENC[AES256_GCM,data:QXGoXd0nG/ywhgvrxthk1Q2z4V4MeCtZr7eCEJqJxqeh5PRWnL/4thNzpWfLp6YdomduOjsxC+Bk/GVAhmrQ+RYmmnlDK22aGRUubRTdSUUbs82t,iv:wJ4GSGSj3Xe9DHUGzqVm82xAptGg+SuFoQSgEcxI7vU=,tag:Y/4/sarllTasTaVddCLH0g==,type:str]
 sops:
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-10-19T15:09:00Z"
-    mac: ENC[AES256_GCM,data:wLpKcToUo3bLFz1G0FPw/0eDPOUbqGAd/F8/X2rJK7rIxzH+RGOblOXAZV0VH3avxLh2pLjiygqn+pOxbpO8RHZjylvbAoB5yUFGl2UbLa3MSF7jOFb8RaocHfTyzq5s7EQX9YNnZR71r+ZMC9xgmXx1JHJ1e5odOLmgcy9JFag=,iv:k5F2+Kg5E3PVpdwNrcDiJysvMzpRki6wdq/yo3T9yD0=,tag:wtSvmaa45qTm7txlB8gSQQ==,type:str]
+    lastmodified: "2026-12-03T09:40:25Z"
+    mac: ENC[AES256_GCM,data:dZ6400Rq4++mOqKU3iT9Qm/PDzJLOApWshRosBpFyCKdnDsUega2Mt/vZf/mgkCwAfmXhE46jtUX+mCiOrPyj0cXXYEz1fzGSVDFYe/jTuHihZUcCsvbjCIV6JXe5KNQYZ5rv911o5k9t9bAOkljOhPAxtnjTZAY73RWuLyS1cI=,iv:6o7L66KC5En6BZ6EuYSXeTVbLcqn/9OmqrMhs1duyFw=,tag:9bOdwxXQinaCXZkbDkvxaA==,type:str]
     pgp:
-        - created_at: "2026-10-19T15:09:00Z"
+        - created_at: "2026-12-03T09:40:25Z"
           enc: |-
             -----BEGIN PGP MESSAGE-----
 
-            hF4DNV2Bp8jlH8sSAQdAMVztcoR/QLsVaGhpgPcpu7W5RNnSgr9af4eHtcai1QAw
-            j/467ubWCG5n4ykKIodwdf+oOaQ03Ximnqt33OL/4AdTObg2mLDp8F5LkNKM5Wx/
-            0l4B51oQHMOipbl12PomhnOoTK3tSEwg/PxwNobHsTSkSL0BeBIeNZ4znyapEFpi
-            EUYe0KdaWR5OqsinxO6yMuJV3GhnmLw//i3lhMOdep4+7PblX0Uab1GhGmXtL5qM
-            =i/PC
+            hF4DNV2Bp8jlH8sSAQdAOJfCkyIbuTywVhmMaTKx9v0CMYoltJYXmQgrxKCnfk0w
+            z5bXCVgj6QFI4FEiQ6NNZ0FYaEEosTpmBg5cGPnwVZbSfpZz7V9bFpgQS8kXP2T1
+            0l4BdGhh0ZLrH3Nsc2bZTZutD1mPxyvee++3fjp2mMfrSaRA0Di4fN+HJ+5ymVdK
+            VVanP0kZd5GuAqgoPXiGTcoytsnrS10tl8RsPt+Y5oHmYnJeVDNHjZ9K/yokW7V3
+            =Ktzm
             -----END PGP MESSAGE-----
           fp: AFDB50935E640B5E952678DCBEE7F92A551628F5
-        - created_at: "2026-10-19T15:09:00Z"
+        - created_at: "2026-12-03T09:40:25Z"
           enc: |-
             -----BEGIN PGP MESSAGE-----
 
-            hF4D2YK4vojxIRISAQdAPes80d/C/n1f8fIZKbw8w5IzqrdYOVG+7bYD1ivNzzkw
-            zbP2OCsGIRBYvYKfiogsc7ezW+xLX1SAYtceLF7g3ge0xEXJLuZqS5bgZowIsFZC
-            0l4BdbO9KjuzfV7MmJWNeBldSA7qRM/eAJmES+3HtUMa6l6x9OJ9+OExJE5Vv1AN
-            05FctZw8HXQj6fwqP08ApLtjJefYM+xWOTt1nA1A1wT+CDkFBy7VNCXNFqoSY4MU
-            =Uxkf
+            hF4D2YK4vojxIRISAQdABIjeds3026wc4csisM9Q0RjWEBw7B95219YNDzz3Yxkw
+            p3nfcf6nkJbXVunHhy45lpkjzKE6/gYzjQoGFJr4Cv7gM/cCamntPYKRx85DlqYZ
+            0l4B0cvCNHgKTwU7Plq1aMb+uQ+GmEl+2mLi2W7r7e8HYs7AJolcAClcgFrzpr4b
+            d4juU4CNcNcm34zRRgWk39ZLFSZHoBwhmJestIJOFhfw4VP/wyK2UWNDpS3aXNm/
+            =4Xgz
             -----END PGP MESSAGE-----
           fp: 2D22B5B41611C07BDBEC03E75BDF4644E8CD8F78
+        - created_at: "2026-12-03T09:40:25Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hF4DYRY9js5bp4USAQdA3dAEo8auEkxH8Y7R9XPAIqZo95fUR5BAjidIkRSP4Qkw
+            i6yJ0E6NZFDf0Cn/fvc6IneRHNHeQkJdsi8WUtanioNlwUxVGWRWFavi9JRanoFc
+            0l4BfY8iXr+4WwZa2U2KtOEgtM7d2p4bT+TP7ILs1p6oVOsPjxAemL/2n22Z96f4
+            JJCIepw/yZzn6LeXW7RAdnHEie1lE9A1g2XSL/KOdqpkIO76bfcKDLNGIbGx/bnk
+            =Wizo
+            -----END PGP MESSAGE-----
+          fp: DB0483A569C1A00F2EC8E02843CCBBFC81874413
     version: 3.13.3

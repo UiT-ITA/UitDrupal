@@ -1,36 +1,46 @@
----
 apiVersion: v1
 kind: Secret
 metadata:
     name: drupal-orgreg-apikey
 type: Opaque
 stringData:
-    password: ENC[AES256_GCM,data:5zJlDS7oAWJv3+yUvhQxN84Nqej7LyLArie08fdmvMLxiYkN,iv:BF0Jf7ibs5n+luqYr7UMM2jSEC71UPW7S/FcDotX69Y=,tag:FkRb/XzTGzVDbdB7OwaI7w==,type:str]
+    password: ENC[AES256_GCM,data:2FmIKFdE7uFZclNlEHUvzu+IBiIvs5ntjRoTLMDrK2WPzbXS,iv:nrI93YpUu/66PFEVubcGQXhlxaTXVwwfMl/CRCradgo=,tag:/hfF7f4bbBhwd/GZPEO81Q==,type:str]
 sops:
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-10-19T15:09:01Z"
-    mac: ENC[AES256_GCM,data:q/XTETHq5Cs/lcydXt1dPRr/5FvVmhNYaxoFSoKBrMSL8abKMml7t0h2MZwoELKGYEXhVq3DOHnNYBhcX0Ey0/MaLAkBIqTGdSlFVETqdOH+/AAd5F4+fIaN1VUsZUFKrXQoRBSfFnDvj6oBNqDepUm5TzOQn4dtY8X3N/D5DB0=,iv:WEyiZVmKYqkSWahDFdUmEVZ1yMNnw6X+qnNTxroLeSs=,tag:sCTkPhnTGWjTGwmY3hriAg==,type:str]
+    lastmodified: "2026-12-03T09:27:28Z"
+    mac: ENC[AES256_GCM,data:Og2jRqYHwU+wIS3h0Jvvi5lRoiNYHB+YfY309pMyODuOaRXDWotnt5u5d1O3XPn4nabwDib7SCEjp/X63w9LkMU3Lzr2XUC4GYcKj1X3/Kw0B9HHIRs/uYm9AuHqhf2iN9pF6U74Wush3vUC0DoD+8o32ffMP84rMaq/+ebznjg=,iv:8xh6RwrcSjz1WFrNxQWIV0t6ZcqXXSGGiU/8COkB5CU=,tag:U2svHicY2qFqRkgZiu+0rQ==,type:str]
     pgp:
-        - created_at: "2026-10-19T15:09:00Z"
+        - created_at: "2026-12-03T09:27:28Z"
           enc: |-
             -----BEGIN PGP MESSAGE-----
 
-            hF4DNV2Bp8jlH8sSAQdAzn+Er9jbeabQlQWAzB6n028oQ3if+5Lt487taq2RvWUw
-            2rqUOVumbwb6egnX571Xq2CX5ojtcUtgSLJPhbnSdjhCyKSBfa5M5hAStM9LRPq3
-            0l4BoGfItATSjM2gRvy4U/oIBIxKNp6y2AoXE3BynvPzvG+8DgtUw4KtLOkEuR1k
-            qNNp3SgOmWC6iKf5I6Drb1ZNtCBt55bqrol8AI3OhFyNDObuz1zpDSOlE8IGOsAC
-            =jXDe
+            hF4DNV2Bp8jlH8sSAQdAAzq5Jf3dDfq876McgCX2VkbJLrzNIGz/CJzBgG+V0k4w
+            uyiAtL3hhsRmWgBPkXgslqc9SM2dJM6Hw1IQnUR0PVRoFzTCcdHg7pE5jlJqsoal
+            0lwBqAW4tGf4iFha8OnxQlANlh/ATjBxQKCknH63xs5lWwRyq3m7h6mDmpJo0cdo
+            FrYLRE+GO5nCJKP8uCsytr7TOwj6Ex9VyEZIWhmsVZtU421gDhaohJkX4HsEWw==
+            =qyxP
             -----END PGP MESSAGE-----
           fp: AFDB50935E640B5E952678DCBEE7F92A551628F5
-        - created_at: "2026-10-19T15:09:00Z"
+        - created_at: "2026-12-03T09:27:28Z"
           enc: |-
             -----BEGIN PGP MESSAGE-----
 
-            hF4D2YK4vojxIRISAQdAmWCq11HBbUoytFFscRid88MP/OmV2nqTKtJUVLw2mk4w
-            AOZ09A7Jj8Fap521dMzMaZ7vpPtXoItM+O9IN3bws8FZ2jcUAhJcA/kGcwG8ES3C
-            0l4BDaezq/SVgQVo5fGQnXTIoJZl7xghSYmjhESoMocfE/8pE+x51nianosZvXQy
-            2B4xvU43tXVVOYO7ioVzLHXGaYWEeUgjss8AAHzPZU6LfMF41gM+OBxZ/4Mfsxu2
-            =lPz0
+            hF4D2YK4vojxIRISAQdAzmyk7jZlZuJ/fHeknG1imySzS16idc14HEwYvJ/yXC0w
+            5DCJYz5/rPLcJomThvtw73JiEJdqcJPJBzMZqrcMbcMA9CPGClGRKxF5bByyJ2cg
+            0lwBSwhnh0rV2TbdFNbfEZSuBeOh8EA5w51CdVbqEnDUeyu+MkWaTP0Az5pEdoBO
+            abBcEXL+aLqBtLE82VDvV9J7gdN23JznGtSsm5VQfUD1/E1387toAHB7wUdwTA==
+            =BUwq
             -----END PGP MESSAGE-----
           fp: 2D22B5B41611C07BDBEC03E75BDF4644E8CD8F78
+        - created_at: "2026-12-03T09:27:28Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hF4DYRY9js5bp4USAQdA56vvXPdKHwOvOk4oh0XM5dslWpJ6tQ5NokWr1zWiThcw
+            nCY5zk8c+flRPbHO5r1PYicdYj1V/H+zax80KBEbMa1zAQjMrilYtEwT35y4Kfpn
+            0lwBmwZXn0212hY+Hw07MZUaZGjhgg2HBGzGfhimbr4gHJZ+8ok7Z8hPHf5pFf26
+            gmBvaz3Oaiaygo7/iAEdBjrIFoJRWEFLL5sb5LCOkQ2NZUJa1ifSgWW0E/gHNg==
+            =oAZl
+            -----END PGP MESSAGE-----
+          fp: DB0483A569C1A00F2EC8E02843CCBBFC81874413
     version: 3.13.3
