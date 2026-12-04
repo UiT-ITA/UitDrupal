@@ -7,4 +7,4 @@ resources:
 # the same tag. Flux image automation updates it (policy storybook).
 images:
   - name: uitcontainerregistry.azurecr.io/uit/www-uit-no-storybook
-    newTag: uit-web-dev-2026-12-03T13-35-12Z # {"$imagepolicy": "uit-it-webadm-uit-storybook-dev:storybook:tag"}
+    newTag: uit-web-dev-2026-12-04T08-11-22Z # {"$imagepolicy": "uit-it-webadm-uit-storybook-dev:storybook:tag"}
