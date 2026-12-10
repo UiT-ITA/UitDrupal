@@ -43,6 +43,7 @@ spec:
       # define how the database is backed up
       db_backup_bucket: s3-bucket-test
       db_backup_schedule: '0 0 20 * * *'
+      db_suspend_backup: "false"
 
       # define how the database is initialized
       db_generation: "3"                                    # increase whenever you want to re-initialize the database

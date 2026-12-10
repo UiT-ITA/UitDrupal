@@ -55,6 +55,7 @@ metadata:
     app.kubernetes.io/name: ${app_name}-${app_env}-db${db_generation}
 spec:
   immediate: true # Also trigger a backup when creating this resource
+  suspend: ${db_suspend_backup:=false}
   cluster:
     name: ${app_name}-${app_env}-db${db_generation}
   schedule: "${db_backup_schedule}"
