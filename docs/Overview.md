@@ -1,5 +1,12 @@
 # Overview of the UitDrupal repository
 
+See also:
+
+* [Architecture](Architecture.md): how an instance runs on the cluster
+* [Deployment with Flux](Flux.md): how changes and new images are deployed
+* [Access](Access.md): logging in to the clusters, drush, logs
+* [Secrets](Secrets.md): encrypting and managing secrets
+
 The repository has the following file structure:
 
 ```
@@ -48,8 +55,11 @@ The docs directory holds documentation, such as the file you're currently readin
 
 ## tools
 
-As the name implies, tools for easing development. The `validate.sh` script is borrowed from [Flux](https://fluxcd.io/flux/)
-and is used by the top directory `Makefile` to validate the manifests currently in the repo.
+As the name implies, tools for easing development and operations.
+
+* `db-dump.sh` dumps an instance's database for developers, see [Access](Access.md#database-dump-for-developers).
+* `validate.sh` is borrowed from [Flux](https://fluxcd.io/flux/) and is used by the top directory `Makefile` to
+  validate the manifests currently in the repo.
 
 ## Cluster directories (bgo1-prod, bgo1-test, osl1-prod, osl1-test)
 
