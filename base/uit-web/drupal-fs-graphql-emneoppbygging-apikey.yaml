@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: drupal-fs-graphql-emneoppbygging-apikey
+type: Opaque
+stringData:
+    password: ENC[AES256_GCM,data:KOFJHRPWhUTNXe0ZHaZ9WZh9vDAfAzAb8oegFdJWCCgv+wu6,iv:0hjzCxGE551/6+HSSvfO/kXjei7KLICKrO1+SeOyfMA=,tag:z2/7W11jhTEnkOuLTb9AiA==,type:str]
+sops:
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-10T15:20:11Z"
+    mac: ENC[AES256_GCM,data:IEnQ94VGxWLLNFu1vfvwfGDnDeKPLQMMiFt+MH4We1j6ADWnZKYCbPPC3bWmmFZ2+NyW4EKcjr0LvL/OGWNMVLb99/PzC2ekW8oV5nnf6O/w5cB6f2Jj2HH8pGDVONQ2yWPpiVY6hZAD2iaZv/jVcep6cVkBxbdGm6lwt9YWNh0=,iv:51XyCW5bdsNddD4zWuryggJ/WtuS4eLgM1VL3FcccP0=,tag:XiN/0SbRmyw0IPSnTuwWNg==,type:str]
+    pgp:
+        - created_at: "2026-12-03T09:25:49Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hF4DNV2Bp8jlH8sSAQdAvEmK03aD1cM8lfnJnnfipfMHB3velbLYzI4p8mxmTlUw
+            iSUkdM9jNHjOcfTVnSGsziYMx6acMOReNMSHI2C6lCYl6Ao5fjl7Juc/aIlvq1Dq
+            0l4BZl7G37Er734at02ubyAK2f7Z6mlmbAfiUqSE1A+VWPbamYQXF9QHml4mdF48
+            KXmkghJc0VvKt+PKm7Uj8DQO5Q8mrV3MJH3XQFJlJkJ4L1kYDLd8VbuIQaOkvUhN
+            =ghC8
+            -----END PGP MESSAGE-----
+          fp: AFDB50935E640B5E952678DCBEE7F92A551628F5
+        - created_at: "2026-12-03T09:25:49Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hF4D2YK4vojxIRISAQdARZdKgSD2DQr8cX5lPbMCqdpo55tGDv8o32SDkC4wiCMw
+            W6otqXFdH0hM8mE/9pxeETSxYKUklyBiahbBOCON4lsfxoraps1ETqMFZt46xgAb
+            0l4BTCRtL9VYRyJ2M7+E1kfZcgf4ofjSo1LGkw4r/8lKic1I22xXJ2QFxlka0THM
+            9NuKFIl2DKfSRX3opeR91W/lJKoQFWhbI1SazWir0teTqFjpQTQzz4EpKFdZm7RH
+            =l3Hb
+            -----END PGP MESSAGE-----
+          fp: 2D22B5B41611C07BDBEC03E75BDF4644E8CD8F78
+        - created_at: "2026-12-03T09:25:49Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hF4DYRY9js5bp4USAQdAVwgvTImBEHPHgLpckrnQHJRMgtsXrKAjXGfA2Bcu2zMw
+            vCOI0nJkAR9nFLU2IfNIYuvekyZBiFkRVlEC3C7Yf6OcUGqWK4bwC3RhKlzU7ADS
+            0l4BeCHtv34D3+yYgIgOsvn3M/njt3YbkCHuaJRW7sztFiCX2WXkytTu7PlXubY9
+            CwN4RLW931Egkwnjo/0ZlcbFvbatHZ3AQw5lZywFVC4G62tRQeq0dA/vdQyRGBiR
+            =G9Te
+            -----END PGP MESSAGE-----
+          fp: DB0483A569C1A00F2EC8E02843CCBBFC81874413
+    version: 3.13.3

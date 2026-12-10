@@ -66,6 +66,11 @@ spec:
                     secretKeyRef:
                       name: drupal-fs-utvekslingsavtaler-apikey
                       key: password
+                - name: UIT_FS_GRAPHQL_EMNEOPPBYGGING_APIKEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: drupal-fs-graphql-emneoppbygging-apikey
+                      key: password
                 - name: UIT_IKNOWBASE_GRAPHQL_STUDIEKATALOG_APIKEY
                   valueFrom:
                     secretKeyRef:

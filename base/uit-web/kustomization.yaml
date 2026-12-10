@@ -17,6 +17,7 @@ resources:
   - drupal-deployment.yaml
   - drupal-cron-deployment.yaml
   - drupal-crontab.yaml
+  - drupal-fs-graphql-emneoppbygging-apikey.yaml
   - drupal-fs-utvekslingsavtaler-apikey.yaml
   - drupal-iknowbase-graphql-studiekatalog-apikey.yaml
   - drupal-image-automation.yaml
