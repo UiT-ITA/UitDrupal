@@ -1,3 +1,6 @@
+> **Outdated.** This page describes an earlier setup. See [docs/Access.md](docs/Access.md) for access,
+> [docs/Secrets.md](docs/Secrets.md) for SOPS and [docs/Architecture.md](docs/Architecture.md) for the database.
+
 ## Rails and kubernetes
 
 ### What is rails

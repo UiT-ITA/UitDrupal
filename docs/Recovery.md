@@ -16,6 +16,12 @@ In an emergency, follow these procedures to restore any lost data:
 
 ## Database
 
+> **On production, a database restore is for real disasters only**, never to undo a release. Production is a living
+> database: editors work and users submit forms all the time. A restore brings back the whole database as it was at
+> the restore point, and everything since then is lost; Drupal data cannot be restored partially. Decide deliberately
+> what will be lost before restoring. To undo a release, roll forward instead (see the www.uit.no repository,
+> `docs/deployment.md`, "Rolling back").
+
 For the database first decide on the type of recovery:
 
 * for recovering from a physical issue (e.g. you deleted the database by mistake or there was an error on the file server) choose [**Recovery to Latest**](#recovery-to-latest).
