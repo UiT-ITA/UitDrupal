@@ -7,6 +7,7 @@ In an emergency, follow these procedures to restore any lost data:
   - [Point-in-Time Recovery](#point-in-time-recovery)
 
 - [Files](#files)
+  - [First: stop the backup](#first-stop-the-backup)
   - [Recovering to the state in S3](#recovering-to-the-state-in-s3)
 
 - [Background](#background)
@@ -22,20 +23,23 @@ For the database first decide on the type of recovery:
 
 ### Recovery to Latest
 
-Recoverying to the latest state is similar to initializing from an existing database (see [Instance.md](Instance.md#initialize-an-instance-from-an-existing-database)).
+Recovering to the latest state is similar to initializing from an existing database (see [Instance.md](Instance.md#initialize-an-instance-from-an-existing-database)).
+
+> Increasing `db_generation` deletes the current database cluster (see [Instance.md](Instance.md#initialize-an-instance-from-an-existing-database) for why).
+> Its backups stay in the bucket and are used as the source of the restore.
 
 * In `{cluster_name}/RAIL/{instance}.yaml`:
 
 1. Increase the value of `db_generation`
-2. Make sure `db_source_bucket` points to the bucket the instance uses for backups (`s3_bucket_prod` for prod, `s3_bucket_test` for all others)
+2. Make sure `db_source_bucket` points to the bucket the instance uses for backups (`s3-bucket-prod` for prod, `s3-bucket-test` for all others)
 3. Make sure `db_source_instance` points to the previous database generation of your instance (e.g. `uit-web-playground-db4` if restoring playground)
 4. Set `db_recovery_target` to an empty object (`'{}'`)
 
 Example:
- 
+
 ```yaml
-db_generation: 5
-db_source_bucket: s3_bucket_test
+db_generation: "5"
+db_source_bucket: s3-bucket-test
 db_source_instance: uit-web-playground-db4
 db_recovery_target: '{}'
 ```
@@ -47,60 +51,90 @@ db_recovery_target: '{}'
 ### Point-in-Time Recovery
 
 First you need to determine the point in time you want to recover to. In theory you could look at the WAL, determine
-the entry with the erroenous statement (e.g. `DROP TABLE`) and restore to the point immediatly before that. How to do that
+the entry with the erroneous statement (e.g. `DROP TABLE`) and restore to the point immediately before that. How to do that
 is beyond the scope of this document, though.
 
 In practice you should be able to guess a good-enough timestamp. Just keep in mind that:
 
-* The further appart the timestamp is from when the issue occured, the more data will be lost
+* The further apart the timestamp is from when the issue occurred, the more data will be lost
 * If you choose a timestamp AFTER the issue, you'll have to repeat the restore
+* The timestamp is interpreted in the timezone given at its end. Use UTC (`+00`) to avoid confusion with
+  Norwegian local time (CET/CEST)
+
+There are limits to how far back you can go:
+
+* Recovery starts from a base backup of the source generation, so you can only recover to a point in time
+  **after the first base backup** of that generation (taken right after it was created). To go back further, use an older generation
+  (e.g. `uit-web-playground-db3`) as `db_source_instance`, if its backups still exist.
+* Backups are kept for **30 days** (`retentionPolicy` in `base/uit-web/s3-bucket-*.yaml`). Older points in time
+  cannot be recovered.
 
 Then:
 
 * In `{cluster_name}/RAIL/{instance}.yaml`:
 
 1. Increase the value of `db_generation`
-2. Make sure `db_source_bucket` points to the bucket the instance uses for backups (`s3_bucket_prod` for prod, `s3_bucket_test` for all others)
+2. Make sure `db_source_bucket` points to the bucket the instance uses for backups (`s3-bucket-prod` for prod, `s3-bucket-test` for all others)
 3. Make sure `db_source_instance` points to the previous database generation of your instance (e.g. `uit-web-playground-db4` if restoring playground)
-4. Set `db_recovery_target` to a JSON object defining the timestamp (e.g.  `'{"targetTime": "2026-11-30 16:20:00.000000+00"}'`)
-
+4. Set `db_recovery_target` to a JSON object defining the timestamp (e.g. `'{"targetTime": "2026-11-30 16:20:00.000000+00"}'`)
 
 Example:
- 
+
 ```yaml
-db_generation: 5
-db_source_bucket: s3_bucket_test
+db_generation: "5"
+db_source_bucket: s3-bucket-test
 db_source_instance: uit-web-playground-db4
-db_recovery_target: '{"targetTime": "2026-11-30 16:20:00.000000+00"  }'
+db_recovery_target: '{"targetTime": "2026-11-30 16:20:00.000000+00"}'
 ```
 
 * Commit and push the changes
 
-* Wait for the database to be re-created and restored up to the latest log entry
+* Wait for the database to be re-created and restored up to the target time
+
+> `db_recovery_target` is only used when a database is created. After the restore, it is good practice to set it back to
+> `'{}'`, so the next generation increase does not accidentally restore to the same old point in time again.
 
 ## Files
 
-Files recovery is easiest when restorint to the state of the latest backup.
+Files recovery is easiest when restoring to the state of the latest backup.
 
 To restore files or file states that were not in the latest backup you need to either
 
 * copy these files manually to the volume, using `kubectl` or
 * prepare a subfolder with the desired state in the bucket, optionally using bucket versioning to revert files to previous versions or restore accidentally deleted files
 
+### First: stop the backup
+
+The file backup is a mirror, not a history: every run syncs the volume to S3 **with `--delete`**. If files were
+deleted or damaged on the volume, the next backup run copies this broken state over the only good copy in S3.
+On `prod` this happens every 15 minutes.
+
+So, **as soon as you notice the problem**, before anything else:
+
+1. In `{cluster_name}/RAIL/{instance}.yaml` set `files_suspend_backup: "true"`
+2. Commit and push the changes, and make sure Flux applies them right away (if you have access, trigger it with
+   `flux reconcile kustomization uit-it-webadm-{app_name}-{app_env} --with-source` in the namespace the RAIL file is applied to)
+3. Check that the CronJob is suspended: `kubectl -n {namespace} get cronjob {app_name}-sync-files-to-s3` should show `SUSPEND True`
+
+If a backup run already copied the broken state to S3, the only way back is bucket versioning (see above).
+
+After the restore is complete and the files are verified, set `files_suspend_backup` back to `"false"`.
+Because `files_generation` was increased, backups go to a new folder and the restored source is left untouched.
+
 ### Recovering to the state in S3
 
 * In `{cluster_name}/RAIL/{instance}.yaml`:
 
 1. Increase the value of `files_generation`
-2. Make sure `files_source_bucket` points to the bucket the instance uses for backups (`s3_bucket_prod` for prod, `s3_bucket_test` for all others)
+2. Make sure `files_source_bucket` points to the bucket the instance uses for backups (`s3-bucket-prod` for prod, `s3-bucket-test` for all others)
 3. Make sure `files_source_instance` points to the previous files generation of your instance (e.g. `uit-web-playground-files4` if restoring playground) or to a folder where you prepared the desired state.
 4. Set `files_suspend_restore` to `'true'` to actually run the restore job
 
 Example:
  
 ```yaml
-files_generation: 5
-files_source_bucket: s3_bucket_test
+files_generation: "5"
+files_source_bucket: s3-bucket-test
 files_source_instance: uit-web-playground-files4
 files_suspend_restore: "true"
 ```
@@ -108,6 +142,8 @@ files_suspend_restore: "true"
 * Commit and push the changes
 
 * Wait for the files to be synced from S3
+
+* Set `files_suspend_backup` back to `"false"` (see [above](#first-stop-the-backup))
 
 ## Background
 
@@ -119,7 +155,7 @@ As part of its ACID (Atomicity, Consistency, Isolation, Durability) promise the 
 writes each transaction to a log file, the Write Ahead Log (WAL) before applying it to
 the actual data.
 
-This makes it possible for the database to always recover in a consistant state (without
+This makes it possible for the database to always recover in a consistent state (without
 any partially applied transactions) even after a hard crash (e.g. pulling the plug on the
 server).
 
