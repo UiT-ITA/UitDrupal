@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: drupal-hash-salt
+    labels:
+        app.kubernetes.io/part-of: uit-web
+type: Opaque
+stringData:
+    salt.txt: ENC[AES256_GCM,data:/sJ8N6RltAOrapZLw65EiNXOy6mDAezjcPhqWIROzwQjOYhhu9DOrX5WIXM4E6hssihahtxrt+vkUNU0spJmQjINtuA1dTWtedU=,iv:XIxhjIAu1KtbvbEdd+kkXsYYn4yInmW6JWg1KPamCkM=,tag:udHnTxdQJvIVn2gCzLYArA==,type:str]
+sops:
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-21T13:45:00Z"
+    mac: ENC[AES256_GCM,data:AvqNSZNYsu371/ZqhB5sKeJUtUXRNslu0cLqXhm5R4iWGxdwDumNV7V3Q0WqrUwWZfY9eLHXzHOFuIhQS7Fz5wLuUVvmVrzwmqnmmW2E6B/44HkHR9irwYCdp8cBOPaq5M5y1R4ixrBm+ArX2UkVYXK2/Qq23Dp0GO4XIzcdcW8=,iv:0p4iggQ2HkD4WqRG2u2cDa0k3FpUKRwKdr9W4SOQAys=,tag:tpZRX03qUcAEW0/93lFj9g==,type:str]
+    pgp:
+        - created_at: "2026-12-21T13:45:00Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hF4DNV2Bp8jlH8sSAQdAFBhw9ktETPkQt1MP+/Z/J+snLhQs5n6qpZN4ODq8pxEw
+            1PAizp0Zm5n2jTHLnhmiusOQg4vMGj3y2vxRb7hvMIdN/dTyB/dG3l0hFsV40wEv
+            1GYBCQIQVi+xK2ZLe8FPDbQNVhU1Yqw39OnT+sdVdwBPiNomkdIEIufXsZlqYp5d
+            XhjahP0cBlCnMj9oFR0xqsSUYGF5iK2Rke2AJz4riLekXKqbER6NJIeMNq8URynd
+            SXY9xXCMcQg=
+            =A3RK
+            -----END PGP MESSAGE-----
+          fp: AFDB50935E640B5E952678DCBEE7F92A551628F5
+        - created_at: "2026-12-21T13:45:00Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hF4D2YK4vojxIRISAQdAstGZYe+run6tae+VYsZAUL/XHZPE+nya39YzUGGkcl0w
+            Tk08q5syERLDP/xFp5zrtEuzBZsNZef77UpC21dAxmueYHUch77uZcZcJksmQEFe
+            0lwBBJOaIjTnCQRLBMl6aMAVfFvPhtJpLAXlzEk7Dh/sBxrehvavPRgDheDNRttt
+            obO5kXO1qIhv4CrPChLv2KBtxvhzY3orgHjMSgR5gjNlRmJ3sM3w6ZdY+X0WjQ==
+            =FViA
+            -----END PGP MESSAGE-----
+          fp: 2D22B5B41611C07BDBEC03E75BDF4644E8CD8F78
+        - created_at: "2026-12-21T13:45:00Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hF4DYRY9js5bp4USAQdAE6iPuKBe8Fkv9Tapv/sQ74Jc2tFjwVNGB6o1/JtX93Yw
+            anjKS5VNt9kGPMPupjvFNwzkCwoanZvlP6LgAOuPEVwnulIFV/XiXmnrDVraIPkw
+            1GYBCQIQ64May0ZGZxmpexXv4QdN/SiAZnGR4Mmv7nSllg7s96d4rvzZ7Mu9XfMR
+            ftBOn5h8NQD5Tht4yIMiLNlKwQrWvXxhwiWmFSEaOwAf7aZG5mGB1kvKMZv/5pIj
+            9Pj07cO0F5M=
+            =mrNd
+            -----END PGP MESSAGE-----
+          fp: DB0483A569C1A00F2EC8E02843CCBBFC81874413
+    version: 3.13.3

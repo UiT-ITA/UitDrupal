@@ -1,0 +1,39 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base/uitcontainerregistry-pull-secret
+  - ../../base/uit-web
+  - drupal-hash-salt.yaml
+configMapGenerator:
+  - name: settings-php
+    files:
+      - settings.php=settings.php
+# Deploy artifacts built by www.uit.no (branch master, see .github/deploy-targets.yml).
+# Set both tags to the tag from the workflow summary to deploy a new build.
+# TODO: replace the www-uit-no / www-uit-no-nginx tags with the first uit-web-prod-* build.
+images:
+  - name: uitcontainerregistry.azurecr.io/uit/www-uit-no
+    newTag: uit-web-dev-2026-12-18T09-33-43Z # {"$imagepolicy": "uit-it-webadm-uit-web-prod:drupal:tag"}
+  - name: uitcontainerregistry.azurecr.io/uit/www-uit-no-nginx
+    newTag: uit-web-dev-2026-12-18T09-33-43Z # {"$imagepolicy": "uit-it-webadm-uit-web-prod:nginx:tag"}
+  - name: uitcontainerregistry.azurecr.io/uit/rsyslog-drupal
+    newTag: 8.26-0004 # {"$imagepolicy": "uit-it-webadm-uit-web-prod:rsyslog:tag"}
+  - name: uitcontainerregistry.azurecr.io/uit/www-uit-no-aws-cli
+    newTag: 2.42-0001 # {"$imagepolicy": "uit-it-webadm-uit-web-prod:www-uit-no-aws-cli:tag"}
+# Start prod with an empty database (site is installed from config by hand),
+# instead of recovering from another instance's backup as base/uit-web does.
+patches:
+  - target:
+      group: postgresql.cnpg.io
+      kind: Cluster
+    patch: |-
+      - op: replace
+        path: /spec/bootstrap
+        value:
+          initdb:
+            database: drupal
+            owner: drupal
+            secret:
+              name: db-drupal-user
+      - op: remove
+        path: /spec/externalClusters
