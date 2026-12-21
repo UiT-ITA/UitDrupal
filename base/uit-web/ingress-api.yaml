@@ -1,0 +1,58 @@
+---
+# Separate Ingress for the Drupal API paths (JSON:API), so they can get their own
+# IP allow list while the rest of the site stays public (or uses ip_whitelist).
+#
+# ingress-nginx merges all Ingresses for the same host; the longest matching path
+# wins, so /jsonapi is served through this Ingress and / through ingress.yaml.
+#
+# No cert-manager annotations here: the certificate is requested by ingress.yaml,
+# this Ingress only reuses the same TLS secret.
+#
+# Closed by default (localhost only): an instance has to set api_ip_whitelist,
+# e.g. to the outbound range of the Gravitee API gateway, to open the API.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ${app_name}-nginx-api
+  annotations:
+    nginx.ingress.kubernetes.io/whitelist-source-range: "${api_ip_whitelist:=127.0.0.1/32,::1/128}"
+
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: ${app_name}-${app_env}.${rail_region}.${rail_env}.rail.uib.no
+    http:
+      paths:
+      # nb has no language prefix; en, nn and se do (Drupal language negotiation).
+      - path: /jsonapi
+        pathType: Prefix
+        backend:
+          service:
+            name: nginx
+            port:
+              number: 8080
+      - path: /en/jsonapi
+        pathType: Prefix
+        backend:
+          service:
+            name: nginx
+            port:
+              number: 8080
+      - path: /nn/jsonapi
+        pathType: Prefix
+        backend:
+          service:
+            name: nginx
+            port:
+              number: 8080
+      - path: /se/jsonapi
+        pathType: Prefix
+        backend:
+          service:
+            name: nginx
+            port:
+              number: 8080
+  tls:
+  - hosts:
+    - ${app_name}-${app_env}.${rail_region}.${rail_env}.rail.uib.no
+    secretName: ${app_name}-${app_env}.${rail_region}.${rail_env}.rail.uib.no-tls
