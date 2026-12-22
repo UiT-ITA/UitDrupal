@@ -13,9 +13,9 @@ configMapGenerator:
 # TODO: replace the www-uit-no / www-uit-no-nginx tags with the first uit-web-prod-* build.
 images:
   - name: uitcontainerregistry.azurecr.io/uit/www-uit-no
-    newTag: uit-web-dev-2026-12-18T09-33-43Z # {"$imagepolicy": "uit-it-webadm-uit-web-prod:drupal:tag"}
+    newTag: uit-web-prod-2026-12-21T16-20-43Z # {"$imagepolicy": "uit-it-webadm-uit-web-prod:drupal:tag"}
   - name: uitcontainerregistry.azurecr.io/uit/www-uit-no-nginx
-    newTag: uit-web-dev-2026-12-18T09-33-43Z # {"$imagepolicy": "uit-it-webadm-uit-web-prod:nginx:tag"}
+    newTag: uit-web-prod-2026-12-21T16-20-43Z # {"$imagepolicy": "uit-it-webadm-uit-web-prod:nginx:tag"}
   - name: uitcontainerregistry.azurecr.io/uit/rsyslog-drupal
     newTag: 8.26-0004 # {"$imagepolicy": "uit-it-webadm-uit-web-prod:rsyslog:tag"}
   - name: uitcontainerregistry.azurecr.io/uit/www-uit-no-aws-cli
