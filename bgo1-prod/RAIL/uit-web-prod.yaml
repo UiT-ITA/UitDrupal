@@ -10,7 +10,7 @@ metadata:
 spec:
   sourceRef:
     kind: GitRepository
-    name: uit-it-webadm
+    name: uit-it-webadm-readonly
   path: bgo1-prod/uit-web-prod
   targetNamespace: uit-it-webadm-uit-web-prod
   prune: true
