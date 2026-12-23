@@ -20,20 +20,3 @@ images:
     newTag: 8.26-0004 # {"$imagepolicy": "uit-it-webadm-uit-web-prod:rsyslog:tag"}
   - name: uitcontainerregistry.azurecr.io/uit/www-uit-no-aws-cli
     newTag: 2.42-0001 # {"$imagepolicy": "uit-it-webadm-uit-web-prod:www-uit-no-aws-cli:tag"}
-# Start prod with an empty database (site is installed from config by hand),
-# instead of recovering from another instance's backup as base/uit-web does.
-patches:
-  - target:
-      group: postgresql.cnpg.io
-      kind: Cluster
-    patch: |-
-      - op: replace
-        path: /spec/bootstrap
-        value:
-          initdb:
-            database: drupal
-            owner: drupal
-            secret:
-              name: db-drupal-user
-      - op: remove
-        path: /spec/externalClusters
