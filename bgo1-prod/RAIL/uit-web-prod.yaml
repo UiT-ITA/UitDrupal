@@ -73,13 +73,13 @@ spec:
       # define how files are backed up
       files_backup_bucket: s3-bucket-prod
       files_backup_schedule: '10-59/15 * * * *'
-      files_suspend_backup: "true"
+      files_suspend_backup: "false"
 
       # define how files are initialized
       files_generation: "2"                                 # increase whenever you want to re-initialize/restore the filies
       files_source_bucket: s3-bucket-prod                   # define where to look for the source
       files_source_instance: uit-web-prod-files1             # define the name of the instance to use as source
-      files_suspend_restore: "false"
+      files_suspend_restore: "true"
 
       # define access to the container registry
       image_pull_secret_name: uitcontainerregistry
