@@ -56,7 +56,7 @@ spec:
       # define how files are backed up
       files_backup_bucket: s3-bucket-prod
       files_backup_schedule: '10-59/15 * * * *'
-      files_suspend_backup: "false"
+      files_suspend_backup: "true"
 
       # define how files are initialized
       files_generation: "1"                                 # increase whenever you want to re-initialize/restore the filies
